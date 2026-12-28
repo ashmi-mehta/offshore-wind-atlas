@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offshore Wind Atlas · Northeast US</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 44 44" width="42" aria-hidden="true"><g fill="#00736c"><path id="blade" d="M20 20Q13 17 21 0L23 18Z"/><use href="#blade" transform="rotate(120 22 21)"/><use href="#blade" transform="rotate(240 22 21)"/><path d="M21 23h2l1 15h-4z"/></g><path d="M2 39q5 -4 10 0t10 0t10 0t10 0" fill="none" stroke="#00736c" stroke-width="2"/></svg><h1>Offshore Wind Atlas</h1></div>
+  <nav><button id="about">Methodology</button><button id="save">↓ &nbsp;Export CSV</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="label">US Atlantic coast &nbsp; / &nbsp; 2024</div><h2>Compare offshore conditions</h2></div>
+<div id="period" role="group" aria-label="Filter by month"><button data-month="0">All months</button><button data-month="1">May</button><button data-month="2">Jun</button><button data-month="3">Jul</button></div></div>
+<div class="layout">
+<section class="map"><svg id="map" viewBox="0 0 700 600" aria-label="Station locations on the US Atlantic coast"></svg>
+<div id="legend"><span class="label">Match rate</span><div></div><small>0% <span>50%+</span></small></div></section>
+<section class="panel">
+<div class="line"><h3>Screening criteria</h3><button id="reset">Reset</button></div>
+<label for="wind">Minimum wind speed <output id="speed"></output></label>
+<input id="wind" type="range" min="0" max="15" step=".5" value="6">
+<label for="wave">Maximum wave height <output id="height"></output></label>
+<input id="wave" type="range" min=".5" max="5" step=".25" value="1.5">
+<hr>
+<div class="line"><h3>Buoy rankings</h3><span class="label">Match rate</span></div>
+<p>Share of paired readings that meet both criteria.</p>
+<div id="ranks"></div>
+</section></div>
+<section class="details"><div class="line"><h3 id="station"></h3><a id="source" target="_blank" rel="noopener">NOAA station ↗</a></div>
+<div id="stats" aria-live="polite"></div><div class="line"><strong>Daily match rate</strong><span id="hover"></span></div>
+<div id="plot"></div><div id="dates"></div></section>
+<footer>NOAA National Data Buoy Center &nbsp; · &nbsp; May–July 2024 UTC &nbsp; · &nbsp; Natural Earth coastlines<br>Exploratory screening only. Turbine performance and construction feasibility require additional site data.</footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h3>Reading the atlas</h3>
+<p>Choose a month and adjust the limits. A match means the measured wind speed is at least the minimum and significant wave height is at most the maximum at the same timestamp.</p>
+<p>Each buoy’s rate divides its matches by its valid pairs. Missing readings are excluded. Samples are usually half an hour apart. Gaps and differences in sensor heights can affect comparisons.</p>
+<p>Select any map marker or ranking to explore that buoy. Each bar gives the share for one UTC day. The color scale saturates at 50% to emphasize smaller differences.</p>
+<p>Strong surface winds and low waves can occur together. This example explores that overlap. A site assessment would also need hub-height wind, long-term extremes, water depth, protected areas and grid access.</p>
+<a href="https://www.ndbc.noaa.gov/faq/measdes.shtml" target="_blank" rel="noopener">How NOAA defines the measurements ↗</a></dialog>
+<script src="observations.js"></script><script src="coast.js"></script><script src="analysis.js"></script><script src="app.js"></script>
+</html>
